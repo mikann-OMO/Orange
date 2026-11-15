@@ -103,7 +103,7 @@ export const POST: APIRoute = async ({ request }) => {
 		}
 
 		const body = await request.json();
-		const { nickname, qq, content, email, website, parentId, slug } = body;
+		const { nickname, qq, content, email, website, parentId, slug, quote } = body;
 		const allMessages = await getMessages();
 
 		const uaString = request.headers.get("user-agent") || "";
@@ -161,6 +161,18 @@ export const POST: APIRoute = async ({ request }) => {
 			finalWebsite = `https://${finalWebsite}`;
 		}
 
+		let finalQuote: Message["quote"];
+		if (quote && typeof quote === "object" && typeof quote.slug === "string" && quote.slug.trim()) {
+			const quoteSlug = quote.slug.trim().slice(0, 200);
+			finalQuote = {
+				slug: quoteSlug,
+				title: typeof quote.title === "string" && quote.title.trim()
+					? quote.title.trim().slice(0, 200)
+					: quoteSlug,
+				url: typeof quote.url === "string" ? quote.url.slice(0, 500) : undefined,
+			};
+		}
+
 		const newMessage = await addMessage({
 			nickname: nickname.slice(0, 20),
 			qq: finalQQ,
@@ -173,6 +185,7 @@ export const POST: APIRoute = async ({ request }) => {
 			os: osName,
 			browser: browserName,
 			device: deviceName,
+			quote: finalQuote,
 		});
 
 		try {

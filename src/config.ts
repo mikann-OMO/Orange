@@ -31,6 +31,7 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.Archive,
 		LinkPreset.Friends,
 		LinkPreset.Tools,
+		LinkPreset.Guestbook,
 	],
 };
 

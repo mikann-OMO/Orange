@@ -1,3 +1,9 @@
+export interface Quote {
+	slug: string;
+	title: string;
+	url?: string;
+}
+
 export interface Message {
 	id: string;
 	slug?: string;
@@ -13,4 +19,5 @@ export interface Message {
 	os?: string;
 	browser?: string;
 	device?: string;
+	quote?: Quote;
 }

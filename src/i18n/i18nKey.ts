@@ -5,6 +5,7 @@ enum I18nKey {
 	friends = "friends",
 	notes = "notes",
 	tools = "tools",
+	guestbook = "guestbook",
 
 	tags = "tags",
 	categories = "categories",

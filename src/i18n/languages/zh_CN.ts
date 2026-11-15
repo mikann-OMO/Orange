@@ -8,6 +8,7 @@ export const zh_CN: Translation = {
 	[Key.friends]: "友链",
 	[Key.notes]: "轻读",
 	[Key.tools]: "工具包",
+	[Key.guestbook]: "留言板",
 
 	[Key.tags]: "标签",
 	[Key.categories]: "分类",

@@ -3,12 +3,13 @@ import Icon from "@iconify/svelte";
 import { tick } from "svelte";
 import EmojiPicker from "./EmojiPicker.svelte";
 
-/** @type {{ parentId?: string, placeholder?: string, autofocus?: boolean, slug?: string, onsuccess?: (data: unknown) => void }} */
+/** @type {{ parentId?: string, placeholder?: string, autofocus?: boolean, slug?: string, quote?: import("../types/message").Quote, onsuccess?: (data: unknown) => void }} */
 let {
 	parentId = undefined,
 	placeholder = "说点什么吧... (支持 Markdown、表情和 ||隐藏内容||)",
 	autofocus = false,
 	slug = "message-board",
+	quote = undefined,
 	onsuccess,
 } = $props();
 
@@ -21,6 +22,15 @@ let website = $state("");
 let content = $state("");
 let submitting = $state(false);
 let contentTextarea = $state(undefined);
+let activeQuote = $state(undefined);
+
+$effect(() => {
+	activeQuote = quote;
+});
+
+function clearQuote() {
+	activeQuote = undefined;
+}
 
 let avatarPreview = $derived(
 	qq?.match(/^\d{5,11}$/)
@@ -73,12 +83,14 @@ async function handleSubmit() {
 				website,
 				parentId,
 				slug,
+				quote: activeQuote,
 			}),
 		});
 
 		const data = await res.json();
 		if (res.ok) {
 			content = "";
+			activeQuote = undefined;
 			onsuccess?.(data);
 		} else {
 			alert(data.error || "发送失败，请重试");
@@ -110,6 +122,18 @@ async function handleEmojiSelect(emoji) {
 </script>
 
 <div class="flex flex-col gap-4">
+	{#if activeQuote?.slug}
+		<div class="quote-preview flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm">
+			<Icon icon="fa6-solid:quote-left" class="text-[var(--primary)] text-base flex-shrink-0" />
+			<div class="flex-1 min-w-0 flex flex-col">
+				<span class="text-[10px] uppercase tracking-wide opacity-60">引用文章</span>
+				<a href={activeQuote.url || `/posts/${activeQuote.slug}/`} target="_blank" rel="noopener noreferrer" class="truncate font-medium hover:underline">{activeQuote.title}</a>
+			</div>
+			<button onclick={clearQuote} class="shrink-0 w-6 h-6 rounded-md flex items-center justify-center hover:bg-[var(--surface-hover)] transition-colors" aria-label="移除引用">
+				<Icon icon="fa6-solid:xmark" class="text-xs" />
+			</button>
+		</div>
+	{/if}
 	<div class="flex flex-col sm:flex-row gap-4">
 		<div class="relative flex-shrink-0 self-start">
 			<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shadow-sm transition-all duration-500" style="border: 2px solid color-mix(in srgb, var(--primary) 25%, transparent); background: var(--btn-regular-bg);">
@@ -187,6 +211,10 @@ async function handleEmojiSelect(emoji) {
 </div>
 
 <style>
+	.quote-preview {
+		background: color-mix(in srgb, var(--primary) 8%, transparent);
+		box-shadow: inset 3px 0 0 var(--primary);
+	}
 	.message-input {
 		background: color-mix(in srgb, var(--text-primary) 3%, transparent);
 		box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-primary) 6%, transparent);

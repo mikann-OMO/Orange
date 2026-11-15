@@ -1,7 +1,6 @@
 ---
 import { getEntry } from "astro:content";
 import { render } from "astro:content";
-import Comment from "@components/Comment.astro";
 import LikeButton from "@components/LikeButton.svelte";
 import Markdown from "@components/misc/Markdown.astro";
 import FriendsList from "@components/widget/FriendsList.astro";
@@ -108,8 +107,6 @@ const platformLinks = [
         <LikeButton slug="/about" client:visible />
     </div>
 
-    <Comment />
-    
     <div class="mobile-friends-card md:hidden">
         <h3 class="card-title text-accent">友链</h3>
         <FriendsList class="friends-list" />

@@ -95,6 +95,19 @@ function handleReplySuccess(data) {
 					</div>
 				{/if}
 
+				{#if message.quote?.slug}
+					<a
+						href={message.quote.url || `/posts/${message.quote.slug}/`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="message-quote mt-2 flex items-center gap-2 px-3 py-2 rounded-lg text-xs transition-colors"
+					>
+						<Icon icon="fa6-solid:quote-left" class="text-[var(--primary)] flex-shrink-0" />
+						<span class="min-w-0 truncate">引用文章：{message.quote.title}</span>
+						<Icon icon="fa6-solid:arrow-up-right-from-square" class="text-[10px] opacity-60 flex-shrink-0" />
+					</a>
+				{/if}
+
 				<div class="mt-1.5 text-75 text-sm leading-relaxed custom-md">
 					{@html renderMessageContent(message.content)}
 				</div>
@@ -127,6 +140,14 @@ function handleReplySuccess(data) {
 	.message-card {
 		border-radius: var(--radius-large);
 		background-color: var(--card-bg);
+	}
+	.message-quote {
+		background: color-mix(in srgb, var(--primary) 7%, transparent);
+		box-shadow: inset 2px 0 0 var(--primary);
+		color: color-mix(in srgb, var(--text-primary) 75%, transparent);
+	}
+	.message-quote:hover {
+		background: color-mix(in srgb, var(--primary) 12%, transparent);
 	}
 	.animate-fade-in {
 		animation: fade-in 0.3s ease-out;

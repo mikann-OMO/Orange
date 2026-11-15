@@ -3,8 +3,8 @@ import Icon from "@iconify/svelte";
 import MessageEditor from "./MessageEditor.svelte";
 import MessageItem from "./MessageItem.svelte";
 
-/** @type {{ slug?: string }} */
-let { slug = "message-board" } = $props();
+/** @type {{ slug?: string, quote?: import("../types/message").Quote }} */
+let { slug = "message-board", quote = undefined } = $props();
 
 let messages = $state([]);
 let loading = $state(true);
@@ -83,7 +83,7 @@ $effect(() => {
 			<div class="flex-1 h-px ml-2" style="background: linear-gradient(to right, var(--line-divider) 0%, transparent 100%);"></div>
 		</div>
 		
-		<MessageEditor onsuccess={handleSuccess} {slug} />
+		<MessageEditor onsuccess={handleSuccess} {slug} {quote} />
 	</div>
 
 	<div class="flex flex-col gap-3">

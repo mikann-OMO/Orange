@@ -2,7 +2,6 @@
 import path from "node:path";
 import { render } from "astro:content";
 import { Icon } from "astro-icon/components";
-import Comment from "@components/Comment.astro";
 
 import LikeButton from "@components/LikeButton.svelte";
 import PageViewCounter from "@components/PageViewCounter.svelte";
@@ -239,7 +238,15 @@ const breadcrumbJsonLd = {
         <LikeButton slug={entry.id} client:visible />
     </div>
 
-    <Comment slug={entry.id} />
+    <div class="flex justify-center mb-6">
+        <a
+            href={`/guestbook/?quote=${encodeURIComponent(entry.id)}&title=${encodeURIComponent(entry.data.title)}`}
+            class="btn-solid rounded-xl px-5 py-2.5 text-sm font-medium flex items-center gap-2"
+        >
+            <Icon name="fa6-solid:quote-left" class="text-sm" />
+            <span>引用帖子并评论</span>
+        </a>
+    </div>
 </MainGridLayout>
 
 <script is:inline>

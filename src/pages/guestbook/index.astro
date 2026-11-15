@@ -1,0 +1,12 @@
+---
+import Guestbook from "@components/Guestbook.svelte";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+export const prerender = true;
+---
+
+<MainGridLayout title={i18n(I18nKey.guestbook)} showAnnouncement={false} fullWidth={false} centerContent={true}>
+    <Guestbook client:visible />
+</MainGridLayout>

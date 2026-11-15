@@ -8,6 +8,7 @@ export const en: Translation = {
 	[Key.friends]: "Friends",
 	[Key.notes]: "Quick Reads",
 	[Key.tools]: "Toolkit",
+	[Key.guestbook]: "Guestbook",
 
 	[Key.tags]: "Tags",
 	[Key.categories]: "Categories",

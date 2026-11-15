@@ -28,4 +28,8 @@ export const LinkPresets: { [key in LinkPreset]: NavBarLink } = {
 		name: i18n(I18nKey.tools),
 		url: "/tools/",
 	},
+	[LinkPreset.Guestbook]: {
+		name: i18n(I18nKey.guestbook),
+		url: "/guestbook/",
+	},
 };
