@@ -3,6 +3,12 @@
 	if (w.__enterAnimInstalled) return;
 	w.__enterAnimInstalled = true;
 
+	// 标记本次加载是否来自 View Transition 跳转，跳过时跳过入场动画避免二次闪烁
+	let navigating = false;
+	document.addEventListener("astro:before-swap", () => {
+		navigating = true;
+	});
+
 	function triggerEnterAnimations() {
 		// 卡片级联入场（仅桌面端，移动端直接展示避免性能开销）
 		if (window.innerWidth > 768) {
@@ -65,6 +71,10 @@
 	}
 
 	document.addEventListener("astro:page-load", () => {
+		if (navigating) {
+			navigating = false;
+			return;
+		}
 		requestAnimationFrame(triggerEnterAnimations);
 	});
 })();

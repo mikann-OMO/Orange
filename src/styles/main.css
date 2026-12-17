@@ -350,6 +350,16 @@ html {
 	position: static !important;
 }
 
+/* View Transitions 跨淡期间的容器背景，杜绝白底闪烁 */
+::view-transition {
+	background: var(--page-bg);
+}
+
+/* 跳转时 body 被替换的瞬间，用主题色填充，避免透出白底 */
+body {
+	background-color: var(--page-bg);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
