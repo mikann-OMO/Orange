@@ -607,15 +607,11 @@ img[src]:not([src=""]) {
 	}
 
 	[class*="backdrop-blur"] {
-		background-color: var(--surface) !important;
-		border-radius: 1rem !important;
-		box-shadow: 0 2px 12px var(--shadow-color), 0 0 0 1px var(--card-border) !important;
+		background-color: color-mix(in srgb, var(--surface) 92%, transparent) !important;
 	}
 
 	#main-wrapper > div[class*="backdrop-blur"] {
 		background-color: var(--page-bg) !important;
-		border-radius: 0 !important;
-		box-shadow: none !important;
 	}
 
 	[style*="background-attachment: fixed"] {
@@ -632,6 +628,16 @@ img[src]:not([src=""]) {
 .note-card-animate {
 	content-visibility: auto;
 	contain-intrinsic-size: auto 120px;
+}
+
+/* 移动端低端设备上去掉 content-visibility，避免滚动时卡片延迟渲染闪烁 */
+@media (max-width: 768px) {
+	.post-card-animate,
+	.friend-card-animate,
+	.note-card-animate {
+		content-visibility: visible;
+		contain-intrinsic-size: auto;
+	}
 }
 
 .card-base,

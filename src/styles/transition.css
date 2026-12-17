@@ -6,6 +6,14 @@
 	mix-blend-mode: normal;
 }
 
+/* 移动端缩短过渡时长，减少快照渲染开销，跳转更跟手 */
+@media (max-width: 768px) {
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 0.12s;
+	}
+}
+
 ::view-transition-old(root) {
 	animation-name: vtFadeOut;
 }
